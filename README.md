@@ -2,7 +2,7 @@
 
 Quarterly user access review campaigns that match every account to a real person, flag the risky ones, and prove that revoked access is actually gone.
 
-**Live demo:** https://access-review.vercel.app
+**Live demo:** https://afthab-access-review.vercel.app
 
 ![The ledger: campaign progress, open exposures and the revocation loop at a glance](docs/screenshots/ledger.png)
 
