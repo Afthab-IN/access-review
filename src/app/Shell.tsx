@@ -75,12 +75,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 className="btn btn-ghost btn-sm"
-                onClick={() =>
-                  run(
-                    (db) => repo.setMeta(db, 'clockOffset', String(offset + 1)),
-                    'Clock moved forward one day.',
-                  )
-                }
+                onClick={() => run((db) => repo.advanceClock(db, 1), 'Clock moved forward one day.')}
               >
                 Next day
               </button>

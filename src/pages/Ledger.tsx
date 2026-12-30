@@ -149,33 +149,35 @@ export default function Ledger() {
           <h2 id="exposure-title" className="h2">
             Exposures today
           </h2>
-          <table className="ledger">
-            <thead>
-              <tr>
-                <th scope="col">Finding</th>
-                <th scope="col">Severity</th>
-                <th scope="col" className="num">
-                  Accounts
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {exposures.map((c) => (
-                <tr key={c}>
-                  <td>
-                    <Link to={`/findings?flag=${c}`}>{FLAG_INFO[c].title}</Link>
-                    <div className="sub">{FLAG_INFO[c].why}</div>
-                  </td>
-                  <td>
-                    <SeverityTag severity={FLAG_INFO[c].severity} />
-                  </td>
-                  <td className="num" data-testid={`exposure-${c}`}>
-                    {analysis.flagCounts[c]}
-                  </td>
+          <div className="table-wrap">
+            <table className="ledger">
+              <thead>
+                <tr>
+                  <th scope="col">Finding</th>
+                  <th scope="col">Severity</th>
+                  <th scope="col" className="num">
+                    Accounts
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {exposures.map((c) => (
+                  <tr key={c}>
+                    <td>
+                      <Link to={`/findings?flag=${c}`}>{FLAG_INFO[c].title}</Link>
+                      <div className="sub">{FLAG_INFO[c].why}</div>
+                    </td>
+                    <td>
+                      <SeverityTag severity={FLAG_INFO[c].severity} />
+                    </td>
+                    <td className="num" data-testid={`exposure-${c}`}>
+                      {analysis.flagCounts[c]}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <div className="stack">

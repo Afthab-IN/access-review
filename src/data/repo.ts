@@ -99,6 +99,14 @@ export async function setMeta(db: AccessReviewDB, key: string, value: string): P
   await db.meta.put({ key, value });
 }
 
+/** Moves the demo clock. Reads the stored offset inside the transaction so rapid clicks all count. */
+export async function advanceClock(db: AccessReviewDB, days: number): Promise<void> {
+  await db.transaction('rw', db.meta, async () => {
+    const off = Number((await db.meta.get('clockOffset'))?.value ?? 0) || 0;
+    await db.meta.put({ key: 'clockOffset', value: String(off + days) });
+  });
+}
+
 export async function todayOf(db: AccessReviewDB): Promise<string> {
   const off = Number((await db.meta.get('clockOffset'))?.value ?? 0) || 0;
   return addDays(DEMO_TODAY, off);

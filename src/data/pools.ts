@@ -1,4 +1,4 @@
-/** Name pools for generated staff. Cast members and planted cases live in seed.ts. */
+/** Name pools for seeded staff. Cast members and planted cases live in seed.ts. */
 export const FIRST_NAMES = [
   'Adaeze',
   'Alana',

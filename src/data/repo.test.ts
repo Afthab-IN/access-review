@@ -128,3 +128,12 @@ describe('repository (IndexedDB)', () => {
     expect((await repo.loadSnapshot(db)).meta.clockOffset).toBe(0);
   });
 });
+
+describe('demo clock', () => {
+  it('advances atomically even when calls overlap', async () => {
+    const d = new AccessReviewDB(`clock-${n++}`);
+    await repo.ensureSeeded(d);
+    await Promise.all([repo.advanceClock(d, 1), repo.advanceClock(d, 1), repo.advanceClock(d, 1)]);
+    expect(await repo.todayOf(d)).toBe('2026-12-18');
+  });
+});

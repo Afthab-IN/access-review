@@ -89,7 +89,7 @@ export default function Evidence() {
                 JSON.stringify(
                   {
                     campaign: pack.campaign,
-                    generatedAt: pack.generatedAt,
+                    preparedAt: pack.preparedAt,
                     digest,
                     totals: pack.totals,
                     applications: pack.apps,
@@ -144,7 +144,7 @@ export default function Evidence() {
           </div>
           <div>
             <dt>Prepared</dt>
-            <dd>{longStamp(pack.generatedAt)}</dd>
+            <dd>{longStamp(pack.preparedAt)}</dd>
           </div>
           <div>
             <dt>Campaign owner</dt>

@@ -167,7 +167,7 @@ p {
   color: var(--ivory);
   font-weight: 600;
 }
-.menu-btn {
+.rail .menu-btn {
   display: none;
 }
 .rail-body {
@@ -669,6 +669,7 @@ main {
 /* ---------- Ledger tables ---------- */
 
 .table-wrap {
+  position: relative;
   width: 100%;
   overflow-x: auto;
 }
@@ -1511,7 +1512,7 @@ legend {
     padding: 0.7rem 1rem;
     border-bottom: 0;
   }
-  .menu-btn {
+  .rail .menu-btn {
     display: inline-flex;
   }
   .rail-body {
@@ -1565,6 +1566,42 @@ legend {
   .cell-actions {
     white-space: normal;
   }
+  /* The inbox becomes a stack of cards so the decision buttons stay on screen. */
+  .ledger.inbox thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .ledger.inbox,
+  .ledger.inbox tbody {
+    display: block;
+  }
+  .ledger.inbox tr {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ledger.inbox td {
+    display: block;
+    border: 0;
+    padding: 0.2rem 0.3rem;
+  }
+  .ledger.inbox td:not(.cell-check) {
+    grid-column: 2;
+  }
+  .ledger.inbox td.cell-check {
+    grid-row: 1 / span 5;
+  }
+  .ledger.inbox tr.risk td:first-child {
+    box-shadow: none;
+  }
+  .ledger.inbox tr.risk {
+    box-shadow: inset 2px 0 0 var(--crit);
+  }
+
   .decide {
     flex-wrap: wrap;
   }

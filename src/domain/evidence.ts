@@ -27,7 +27,7 @@ export interface ExceptionRow {
 
 export interface EvidencePack {
   campaign: Campaign;
-  generatedAt: string;
+  preparedAt: string;
   totals: {
     items: number;
     decided: number;
@@ -74,7 +74,7 @@ export function buildEvidence(
   tickets: Ticket[],
   people: Map<string, Identity>,
   accountLabel: (accountId: string) => string,
-  generatedAt: string,
+  preparedAt: string,
 ): EvidencePack {
   const name = (id: string | null) => {
     if (!id) return '';
@@ -188,7 +188,7 @@ export function buildEvidence(
   const campaignTickets = tickets.filter((t) => t.campaignId === campaign.id);
   return {
     campaign,
-    generatedAt,
+    preparedAt,
     totals: {
       items: items.length,
       decided: decided.length,

@@ -62,9 +62,10 @@ export default function Findings() {
         >
           <span className="flag-tile-n">
             {
-              analysis.findings.filter(
-                (f) => f.account.status === 'active' && f.flags.some((x) => SEVERITY_RANK[x.severity] >= 3),
-              ).length
+              analysis.findings
+                .filter((f) => f.account.status === 'active')
+                .flatMap((f) => f.flags)
+                .filter((x) => SEVERITY_RANK[x.severity] >= SEVERITY_RANK.high).length
             }
           </span>
           <span className="flag-tile-t">All high risk</span>
