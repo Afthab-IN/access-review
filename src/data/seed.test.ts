@@ -26,7 +26,7 @@ describe('seeded dataset', () => {
     expect(new Set(seed.accounts.map((x) => x.id)).size).toBe(seed.accounts.length);
     expect(new Set(seed.identities.map((p) => p.email)).size).toBe(seed.identities.length);
   });
-  it('uses only .example domains and none of the reserved real names', () => {
+  it('uses only .example domains', () => {
     const text = JSON.stringify(seed);
     for (const m of text.matchAll(/@([a-z0-9.-]+)/g)) expect(m[1]).toMatch(/\.example$/);
   });
